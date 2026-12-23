@@ -2,50 +2,123 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Halaman utama HCGS ONE, pintu masuk ke aplikasi order packmeal dan fuel management.">
 <title>HCGS ONE</title>
 <style>
+  :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#1f2d3d 0%,#2b3f5c 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
-  .wrap{width:100%;max-width:880px;text-align:center}
-  .logo{font-size:12px;letter-spacing:3px;opacity:.75;margin-bottom:10px}
-  h1{margin:0;font-size:34px;letter-spacing:1px}
-  .sub{margin:8px 0 0;font-size:15px;opacity:.85}
-  .welcome{margin:28px 0 36px;font-size:18px}
-  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .card{display:block;background:#fff;color:#1d2430;text-decoration:none;border-radius:12px;padding:26px 22px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
-  .card:hover{transform:translateY(-3px)}
-  .card .tag{font-size:11px;letter-spacing:1px;color:#1f6feb;font-weight:bold;margin-bottom:8px}
-  .card h2{margin:0 0 8px;font-size:19px}
-  .card p{margin:0;color:#66707d;font-size:13px;line-height:1.5}
-  .card .go{display:inline-block;margin-top:16px;font-size:13px;font-weight:bold;color:#1f6feb}
-  .foot{margin-top:36px;font-size:12px;opacity:.6}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+    background:#0b0816;color:#fff;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(139,92,246,.55), rgba(139,92,246,0) 70%),
+      radial-gradient(ellipse 40% 35% at 0% 10%, rgba(124,58,237,.25), rgba(124,58,237,0) 70%),
+      radial-gradient(ellipse 40% 35% at 100% 20%, rgba(192,38,211,.18), rgba(192,38,211,0) 70%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  /* bintik-bintik seperti bintang */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.6;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 28% 48%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 46% 16%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 63% 38%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 78% 12%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 88% 56%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 20% 74%, #fff 40%, transparent 41%),
+      radial-gradient(1px 1px at 56% 82%, #fff 40%, transparent 41%);
+  }
+
+  .container{position:relative;max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* NAVBAR */
+  header.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.5px;color:#fff;text-decoration:none}
+  .brand-mark{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#7c3aed);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;box-shadow:0 0 18px rgba(124,58,237,.6)}
+  .pill{display:flex;align-items:center;gap:6px;background:rgba(35,28,64,.75);border:1px solid rgba(255,255,255,.06);border-radius:999px;padding:10px 26px;backdrop-filter:blur(6px)}
+  .pill a{color:#e6e1f8;text-decoration:none;font-size:15px;padding:4px 12px;border-radius:999px}
+  .pill a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .btn-top{display:inline-block;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:999px;box-shadow:0 8px 24px rgba(109,40,217,.45)}
+  .btn-top:hover{filter:brightness(1.08)}
+
+  /* HERO */
+  .hero{text-align:center;padding:90px 0 40px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:2px;color:#c4b5fd;border:1px solid rgba(167,139,250,.35);padding:6px 14px;border-radius:999px;background:rgba(124,58,237,.12);margin-bottom:22px}
+  h1{margin:0 auto;max-width:900px;font-size:clamp(34px,5.2vw,64px);line-height:1.12;font-weight:700;letter-spacing:-.5px}
+  h1 .accent{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:22px auto 0;max-width:640px;color:#cfc8e8;font-size:17px;line-height:1.6}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .btn-main{display:inline-block;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:15px 32px;border-radius:999px;box-shadow:0 10px 30px rgba(109,40,217,.5)}
+  .btn-main:hover{filter:brightness(1.08)}
+  .btn-ghost{display:inline-block;color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:14px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.06)}
+
+  /* KARTU FITUR */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:70px 0 30px}
+  .feature{position:relative;display:block;text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(40,30,72,.85),rgba(20,14,38,.85));border:1px solid rgba(167,139,250,.18);border-radius:18px;padding:30px 28px;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+  .feature:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.5)}
+  .feature .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(109,40,217,.15));border:1px solid rgba(167,139,250,.3);margin-bottom:18px}
+  .feature .tag{font-size:11px;letter-spacing:1.5px;color:#a78bfa;font-weight:700;margin-bottom:8px}
+  .feature h2{margin:0 0 10px;font-size:22px;font-weight:700}
+  .feature p{margin:0;color:#bdb5d9;font-size:15px;line-height:1.6}
+  .feature .go{display:inline-block;margin-top:20px;color:#c4b5fd;font-weight:600;font-size:15px}
+
+  .foot{text-align:center;color:#8d84b0;font-size:13px;padding:40px 0 30px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+
+  @media (max-width:760px){
+    .pill{display:none}
+    .hero{padding:60px 0 30px}
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="logo">HCGS ONE</div>
-    <h1>Welcome to HCGS ONE</h1>
-    <p class="sub">HCGS Operational Network Excellent</p>
-    <p class="welcome">Silakan pilih aplikasi yang ingin dibuka.</p>
+  <div class="container">
 
-    <div class="menu">
-      <a class="card" href="https://1.kppmining.com/OrderPackmeal" target="_blank" rel="noopener">
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">HC</span>
+        <span>HCGS ONE</span>
+      </a>
+      <nav class="pill">
+        <a href="https://1.kppmining.com/OrderPackmeal" target="_blank" rel="noopener">Order Packmeal</a>
+        <a href="https://1.kppmining.com/Fuel-PELH" target="_blank" rel="noopener">Fuel Management</a>
+      </nav>
+      <a class="btn-top" href="https://1.kppmining.com/OrderPackmeal" target="_blank" rel="noopener">Mulai</a>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">HCGS OPERATIONAL NETWORK EXCELLENT</span>
+      <h1>Welcome to <span class="accent">HCGS ONE</span></h1>
+      <p class="lead">Satu tempat untuk mengelola operasional harian: input dan monitoring order packmeal, serta pemantauan pemakaian fuel.</p>
+      <div class="cta">
+        <a class="btn-main" href="https://1.kppmining.com/OrderPackmeal" target="_blank" rel="noopener">Order Packmeal</a>
+        <a class="btn-ghost" href="https://1.kppmining.com/Fuel-PELH" target="_blank" rel="noopener">Fuel Management</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <a class="feature" href="https://1.kppmining.com/OrderPackmeal" target="_blank" rel="noopener">
+        <div class="ico">🍱</div>
         <div class="tag">MODUL 1</div>
         <h2>Order Packmeal</h2>
-        <p>Input rekapan order packmeal, snack, mess, dan orderan level 1, serta monitoring rekap per tanggal dan per bulan.</p>
+        <p>Input rekapan order packmeal, snack, mess, dan orderan level 1 dari setiap departemen, lalu lihat rekap harian dan dashboard bulanan.</p>
         <span class="go">Buka aplikasi →</span>
       </a>
 
-      <a class="card" href="https://1.kppmining.com/Fuel-PELH" target="_blank" rel="noopener">
+      <a class="feature" href="https://1.kppmining.com/Fuel-PELH" target="_blank" rel="noopener">
+        <div class="ico">⛽</div>
         <div class="tag">MODUL 2</div>
         <h2>Fuel Management</h2>
-        <p>Dashboard pemakaian fuel PELH: total liter, total jarak, jumlah pengisian, dan pemakaian tangki.</p>
+        <p>Pantau pemakaian fuel PELH: total liter, total jarak, jumlah pengisian, dan persentase pemakaian tangki.</p>
         <span class="go">Buka aplikasi →</span>
       </a>
-    </div>
+    </section>
 
-    <div class="foot">HCGS ONE © KPP PELH</div>
+    <div class="foot">HCGS ONE · KPP PELH</div>
   </div>
 </body>
 </html>
