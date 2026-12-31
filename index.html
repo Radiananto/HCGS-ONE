@@ -136,9 +136,82 @@
     .brand-group{gap:8px}
     .logo-sep{display:none}
   }
+
+  /* ===== LATAR GALAKSI (bintang + komet) ===== */
+  .aurora,.particles{display:none !important}
+  .galaxy{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:transparent}
+  .galaxy .nebula{position:absolute;inset:-20%;
+    background:
+      radial-gradient(40% 30% at 18% 28%, rgba(79,70,229,.14), transparent 70%),
+      radial-gradient(34% 26% at 82% 58%, rgba(34,197,94,.10), transparent 70%),
+      radial-gradient(48% 36% at 50% 100%, rgba(20,184,166,.09), transparent 70%);
+    animation:nebulaDrift 48s ease-in-out infinite alternate}
+  @keyframes nebulaDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.05)}}
+  .galaxy .stars{position:absolute;inset:0;background-repeat:repeat}
+  .galaxy .stars.s1{background-size:340px 340px;opacity:.9;
+    background-image:
+      radial-gradient(1px 1px at 30px 40px, #fff, transparent),
+      radial-gradient(1px 1px at 210px 120px, #dbeafe, transparent),
+      radial-gradient(1.2px 1.2px at 140px 260px, #fff, transparent),
+      radial-gradient(1px 1px at 280px 30px, #bfdbfe, transparent),
+      radial-gradient(1px 1px at 90px 190px, #fff, transparent),
+      radial-gradient(1px 1px at 318px 230px, #d1fae5, transparent);
+    animation:starsDrift 170s linear infinite, twinkle 7s ease-in-out infinite alternate}
+  .galaxy .stars.s2{background-size:260px 260px;opacity:.75;
+    background-image:
+      radial-gradient(1.6px 1.6px at 60px 90px, #ffffff, transparent),
+      radial-gradient(1.4px 1.4px at 180px 40px, #bae6fd, transparent),
+      radial-gradient(1.8px 1.8px at 220px 200px, #ffffff, transparent),
+      radial-gradient(1.4px 1.4px at 25px 215px, #bbf7d0, transparent);
+    animation:starsDrift 110s linear infinite reverse, twinkle 11s ease-in-out infinite alternate-reverse}
+  @keyframes starsDrift{from{background-position:0 0}to{background-position:0 -340px}}
+  @keyframes twinkle{0%{opacity:.55}100%{opacity:1}}
+
+  .galaxy .comet{position:absolute;top:0;left:0;width:190px;height:1.4px;border-radius:999px;opacity:0;
+    background:linear-gradient(90deg, rgba(187,247,208,0) 0%, rgba(187,247,208,.25) 55%, #ecfdf5 100%);
+    box-shadow:0 0 6px rgba(187,247,208,.55);transform-origin:right center}
+  .galaxy .comet::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(187,247,208,.7)}
+  .galaxy .comet.c1{animation:comet1 15s ease-in infinite;animation-delay:2s}
+  .galaxy .comet.c2{width:150px;animation:comet2 23s ease-in infinite;animation-delay:11s}
+  .galaxy .comet.c3{width:120px;height:1px;animation:comet3 31s ease-in infinite;animation-delay:18s}
+  @keyframes comet1{
+    0%{opacity:0;transform:translate3d(-12vw,6vh,0) rotate(24deg)}
+    3%{opacity:.95}
+    9%{opacity:0;transform:translate3d(78vw,58vh,0) rotate(24deg)}
+    100%{opacity:0;transform:translate3d(78vw,58vh,0) rotate(24deg)}}
+  @keyframes comet2{
+    0%{opacity:0;transform:translate3d(64vw,-8vh,0) rotate(152deg)}
+    2%{opacity:.8}
+    7%{opacity:0;transform:translate3d(-8vw,46vh,0) rotate(152deg)}
+    100%{opacity:0;transform:translate3d(-8vw,46vh,0) rotate(152deg)}}
+  @keyframes comet3{
+    0%{opacity:0;transform:translate3d(-8vw,38vh,0) rotate(12deg)}
+    2%{opacity:.7}
+    6%{opacity:0;transform:translate3d(70vw,52vh,0) rotate(12deg)}
+    100%{opacity:0;transform:translate3d(70vw,52vh,0) rotate(12deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .galaxy .nebula,.galaxy .stars,.galaxy .comet{animation:none !important}
+    .galaxy .comet{display:none}
+  }
+
+
+  /* ===== BINTANG: tiap bintang punya kecepatan dan arah sendiri ===== */
+  .galaxy .star{position:absolute;border-radius:50%;opacity:0;pointer-events:none;
+    animation:starMove var(--d) linear var(--delay) infinite;will-change:transform,opacity}
+  @keyframes starMove{
+    0%  {transform:translate3d(0,0,0);opacity:0}
+    12% {opacity:.85}
+    35% {opacity:.4}
+    60% {opacity:.9}
+    85% {opacity:.5}
+    100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}
+  }
+  @media (prefers-reduced-motion:reduce){.galaxy .star{animation:none;opacity:.5}}
+
 </style>
 </head>
 <body>
+<div class="galaxy" aria-hidden="true"><div class="nebula"></div><div class="comet c1"></div><div class="comet c2"></div><div class="comet c3"></div></div>
   <div class="aurora" aria-hidden="true"></div>
   <div class="particles far" aria-hidden="true"></div>
   <div class="particles near" aria-hidden="true"></div>
@@ -224,6 +297,23 @@
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
+</script>
+<script>
+(function(){
+  var g=document.querySelector('.galaxy'); if(!g) return;
+  var N=75, COLORS=['#ffffff','#dbeafe','#bfdbfe','#d1fae5','#bbf7d0'];
+  function r(a,b){return a+Math.random()*(b-a);}
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<N;i++){
+    var s=document.createElement('span'); s.className='star';
+    var size=r(0.8,2.4), d=r(22,70), c=COLORS[i%COLORS.length];
+    s.style.cssText='left:'+r(0,100)+'%;top:'+r(0,100)+'%;width:'+size+'px;height:'+size+'px;'+
+      'background:'+c+';box-shadow:0 0 '+(size*3)+'px '+c+';'+
+      '--dx:'+r(-14,14)+'vw;--dy:'+r(-38,-14)+'vh;--d:'+d+'s;--delay:-'+r(0,d)+'s;';
+    frag.appendChild(s);
+  }
+  g.appendChild(frag);
+})();
 </script>
 </body>
 </html>
