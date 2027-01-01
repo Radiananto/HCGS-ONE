@@ -208,6 +208,16 @@
   }
   @media (prefers-reduced-motion:reduce){.galaxy .star{animation:none;opacity:.5}}
 
+
+  /* ===== PERFORMA SCROLL: hilangkan efek yang berat saat digulir ===== */
+  *,*::before,*::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  body{background-attachment:scroll !important}
+  .galaxy,.galaxy .nebula,.galaxy .star,.galaxy .comet{will-change:transform,opacity}
+  .galaxy .nebula{filter:none}
+  .galaxy .comet{box-shadow:none}
+  .galaxy .comet::after{box-shadow:none}
+  .galaxy .star{box-shadow:none !important}
+
 </style>
 </head>
 <body>
@@ -301,7 +311,7 @@
 <script>
 (function(){
   var g=document.querySelector('.galaxy'); if(!g) return;
-  var N=75, COLORS=['#ffffff','#dbeafe','#bfdbfe','#d1fae5','#bbf7d0'];
+  var N=45, COLORS=['#ffffff','#dbeafe','#bfdbfe','#d1fae5','#bbf7d0'];
   function r(a,b){return a+Math.random()*(b-a);}
   var frag=document.createDocumentFragment();
   for(var i=0;i<N;i++){
